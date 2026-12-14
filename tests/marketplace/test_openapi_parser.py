@@ -124,7 +124,8 @@ def test_extract_get_endpoints_keeps_enum():
 
 
 def test_extract_get_endpoints_limits_properties():
-    properties = {f"field{index}": {"type": "string"} for index in range(SCHEMA_PROPERTY_LIMIT + 2)}
+    property_count = SCHEMA_PROPERTY_LIMIT + 2
+    properties = {f"field{index}": {"type": "string"} for index in range(property_count)}
     schema = {"type": "object", "properties": properties}
     spec = {
         "paths": {

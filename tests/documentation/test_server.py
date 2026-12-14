@@ -152,7 +152,8 @@ async def test_docs_read_returns_text_and_count(docs_cache_factory):
 
 async def test_docs_read_splits_long_page(docs_cache_factory):
     line = "x" * LINE_LENGTH
-    page = "\n".join(f"{index} {line}" for index in range(LINE_COUNT))
+    numbered_lines = (f"{index} {line}" for index in range(LINE_COUNT))
+    page = "\n".join(numbered_lines)
     cache = docs_cache_factory(content_by_uri={"docs://billing/charges": page})
 
     first = await server.marketplace_docs_read(uri="docs://billing/charges", docs_cache=cache)

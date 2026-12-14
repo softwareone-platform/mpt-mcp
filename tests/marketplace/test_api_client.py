@@ -217,11 +217,12 @@ async def test_get_sends_query_params_without_rql(api_client, http_get):
     assert http_get.call_args.kwargs["params"] == query_params
 
 
+def products_page(first):
+    return [{"id": f"prod-{index}"} for index in range(first, first + PAGE_SIZE)]
+
+
 async def test_get_paginates_with_offset(api_client, http_get):
-    pages = [
-        {"data": [{"id": f"prod-{index}"} for index in range(first, first + PAGE_SIZE)]}
-        for first in (1, PAGE_SIZE + 1)
-    ]
+    pages = [{"data": products_page(first)} for first in (1, PAGE_SIZE + 1)]
     http_get.return_value.json.side_effect = pages
 
     result = await asyncio.gather(
@@ -246,8 +247,9 @@ async def test_get_paginates_with_offset(api_client, http_get):
 )
 async def test_get_raises_http_errors(api_client, http_get, status):
     error_response = Mock(spec=httpx.Response, status_code=status, text=status.phrase)
+    error_message = f"{status.value} {status.phrase}"
     http_get.side_effect = httpx.HTTPStatusError(
-        f"{status.value} {status.phrase}", request=Mock(spec=httpx.Request), response=error_response
+        error_message, request=Mock(spec=httpx.Request), response=error_response
     )
 
     with pytest.raises(httpx.HTTPStatusError) as exc_info:

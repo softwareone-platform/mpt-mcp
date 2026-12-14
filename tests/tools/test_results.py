@@ -16,9 +16,10 @@ PAGE_OFFSET = 20
 @pytest.fixture
 def big_page_factory():
     def factory(item_count):
+        long_notes = "x" * 1000
         return {
             "$meta": {"pagination": {"offset": PAGE_OFFSET, "limit": item_count, "total": 500}},
-            "data": [{"id": f"ORD-{index}", "notes": "x" * 1000} for index in range(item_count)],
+            "data": [{"id": f"ORD-{index}", "notes": long_notes} for index in range(item_count)],
         }
 
     return factory

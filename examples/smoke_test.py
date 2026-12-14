@@ -197,7 +197,8 @@ class SmokeTest:  # noqa: WPS214
         found = await self._tool("marketplace_resources", category="catalog", search="listing")
         entries = self._entries(found)
         self._expect(bool(entries), "no catalog resource matches listing")
-        self._expect(not found.get("note"), f"shortened: {found.get('note')}")
+        note = found.get("note")
+        self._expect(not note, f"shortened: {note}")
         self._expect(all(entry.get("path") for entry in entries), "an entry has no path")
         return f"{len(entries)} resources"
 

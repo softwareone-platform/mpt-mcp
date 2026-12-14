@@ -221,8 +221,8 @@ async def test_list_resources_with_search(cache_factory):
     result = await cache.list_resources(search="billing")
 
     assert len(result) == 2
-    searched_texts = [f"{resource['name']} {resource['uri']}".lower() for resource in result]
-    assert all("billing" in text for text in searched_texts)
+    searched_texts = (f"{resource['name']} {resource['uri']}" for resource in result)
+    assert all("billing" in text.lower() for text in searched_texts)
 
 
 async def test_list_resources_with_limit(cache_factory):

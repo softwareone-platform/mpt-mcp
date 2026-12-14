@@ -80,7 +80,7 @@ def sanitize_select(select: str | None, allowed_fields: set[str]) -> str | None:
         return ",".join(sanitized)
 
     # After -* every field needs its + prefix
-    prefixed = [part if part[0] in "+-" else f"+{part}" for part in sanitized]
+    prefixed = [with_sign_prefix(part) for part in sanitized]
     return ",".join(["-*", *prefixed])
 
 
@@ -112,3 +112,18 @@ def top_level_field(select_part: str) -> str:
         Field name without its +/- prefix and nested path, e.g. product
     """
     return select_part.lstrip("+-").split(".")[0]
+
+
+def with_sign_prefix(select_part: str) -> str:
+    """
+    Return a select entry with a +/- prefix, adding + when it has none.
+
+    Args:
+        select_part: One select entry, e.g. product.name or -audit
+
+    Returns:
+        Select entry with its sign, e.g. +product.name or -audit
+    """
+    if select_part[0] in "+-":
+        return select_part
+    return f"+{select_part}"

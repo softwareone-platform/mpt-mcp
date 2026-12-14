@@ -110,9 +110,10 @@ async def test_query_wraps_plain_values(api_client, spec_factory):
 
 
 async def test_query_next_offset_continues_cut_page(api_client, spec_factory):
+    long_notes = "x" * 1000
     api_client.get.return_value = {
         "$meta": {"pagination": {"offset": 0, "limit": 100, "total": 500}},
-        "data": [{"id": f"ORD-{index}", "notes": "x" * 1000} for index in range(100)],
+        "data": [{"id": f"ORD-{index}", "notes": long_notes} for index in range(100)],
     }
 
     result = (
